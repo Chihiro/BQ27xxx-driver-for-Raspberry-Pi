@@ -1,0 +1,19 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "brcm,bcm2711";
+
+    fragment@0 {
+        target = <&i2c1>;          /* 你的 I²C 控制器标签 */
+        __overlay__ {
+            status = "okay";
+
+            battery@55 {           /* 0x55 是 bq27426 默认地址 */
+                compatible = "ti,bq27542";
+                reg = <0x55>;
+                /* 没有 interrupts 属性 → 轮询模式 */
+            };
+        };
+    };
+};
